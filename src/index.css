@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --md-navy: #011547;
+    --md-mist: #F4F7F8;
+    --md-forest: #1F6B55;
+    --md-amber: #F4A62A;
+    --md-ink: #1C2333;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Figtree', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    color: var(--md-ink);
+    background-color: var(--md-mist);
+    overflow-x: hidden;
+  }
+
+  body, button, input, select, textarea {
+    font-family: 'Figtree', system-ui, -apple-system, sans-serif;
+    color: var(--md-ink);
+  }
+
+  p {
+    font-family: 'Figtree', system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .md-hero-title {
+    font-size: clamp(2.15rem, 4.6vw, 4rem);
+    line-height: 1.08;
+  }
+
+  .md-section-title {
+    font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+    line-height: 1.15;
+  }
+}
+
+/* Top scroll progress bar */
+#bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: #F4A62A;
+  z-index: 9999;
+  transition: width 100ms ease-out;
+}
+
+/* Header states */
+.md-nav-top {
+  background: rgba(1, 21, 71, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.md-nav-scrolled {
+  background: #011547;
+  box-shadow: 0 4px 18px rgba(1, 21, 71, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
