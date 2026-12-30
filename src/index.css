@@ -4,47 +4,53 @@
 
 @layer base {
   :root {
-    --md-navy: #011547;
-    --md-mist: #F4F7F8;
-    --md-forest: #1F6B55;
-    --md-amber: #F4A62A;
-    --md-ink: #1C2333;
+    --md-navy: #0F1B2D;
+    --md-forest: #2F5D50;
+    --md-sunset: #F2994A;
+    --md-offwhite: #F5F3EE;
   }
 
   html {
     scroll-behavior: smooth;
-    font-family: 'Figtree', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     font-size: 16px;
-    color: var(--md-ink);
-    background-color: var(--md-mist);
-    overflow-x: hidden;
+    color: var(--md-offwhite);
+    background-color: var(--md-navy);
+    overflow-x: clip;
   }
 
-  body, button, input, select, textarea {
-    font-family: 'Figtree', system-ui, -apple-system, sans-serif;
-    color: var(--md-ink);
+  body, button, input, select, textarea, p {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
 
   p {
-    font-family: 'Figtree', system-ui, -apple-system, sans-serif;
     font-size: 1rem;
     line-height: 1.65;
   }
 
   h1, h2, h3, h4, .font-heading {
-    font-family: 'Outfit', system-ui, sans-serif;
+    font-family: 'Playfair Display', Georgia, serif;
     font-weight: 700;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.01em;
   }
 
   .md-hero-title {
-    font-size: clamp(2.15rem, 4.6vw, 4rem);
-    line-height: 1.08;
+    font-size: clamp(32px, 9vw, 44px);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 768px) {
+    .md-hero-title {
+      font-size: clamp(2.5rem, 4.8vw, 4.25rem);
+      line-height: 1.08;
+    }
   }
 
   .md-section-title {
-    font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+    font-size: clamp(1.75rem, 3.2vw, 2.85rem);
     line-height: 1.15;
+    text-wrap: balance;
   }
 }
 
@@ -55,22 +61,238 @@
   left: 0;
   height: 3px;
   width: 0%;
-  background: #F4A62A;
+  background: #F2994A;
   z-index: 9999;
   transition: width 100ms ease-out;
 }
 
-/* Header states */
-.md-nav-top {
-  background: rgba(1, 21, 71, 0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+/* Frosted Glass Theme */
+.glass-surface {
+  background: rgba(15, 27, 45, 0.45);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-radius: 20px;
+  box-shadow: 0 12px 36px rgba(15, 27, 45, 0.32);
 }
 
-.md-nav-scrolled {
-  background: #011547;
-  box-shadow: 0 4px 18px rgba(1, 21, 71, 0.18);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+.glass-card-hover {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease, border-color 320ms ease;
+}
+
+@media (hover: hover) {
+  .glass-card-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgba(242, 153, 74, 0.45);
+    box-shadow: 0 18px 44px rgba(15, 27, 45, 0.38), 0 0 24px rgba(242, 153, 74, 0.16);
+  }
+}
+
+/* Bento Card Style */
+.bento-card {
+  position: relative;
+  background: rgba(15, 27, 45, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-radius: 24px;
+  box-shadow: 0 12px 36px rgba(15, 27, 45, 0.32);
+  overflow: hidden;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.bento-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(242, 153, 74, 0.18),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (hover: hover) {
+  .bento-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(242, 153, 74, 0.45);
+    box-shadow: 0 20px 44px rgba(15, 27, 45, 0.42);
+  }
+  .bento-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Navbar glass states */
+.glass-nav-top {
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.20);
+}
+
+.glass-nav-scrolled {
+  background: rgba(15, 27, 45, 0.84);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.20);
+  box-shadow: 0 12px 32px rgba(15, 27, 45, 0.45);
+}
+
+/* Button soft shine on hover & press scale 0.97 on tap */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  transition: transform 160ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-20deg);
+  transition: left 550ms ease;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .btn-shine:hover::after {
+    left: 140%;
+  }
+}
+
+.btn-shine:active {
+  transform: scale(0.97);
+}
+
+/* Ken Burns Zoom (100% -> 110%) using transform only */
+@keyframes kenBurnsZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.1);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsZoom 6.5s ease-out forwards;
+  will-change: transform;
+}
+
+/* Hero word-by-word fade + rise */
+@keyframes wordFadeRise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-word-rise {
+  opacity: 0;
+  animation: wordFadeRise 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Smooth filter fade */
+@keyframes filterFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-filter-fade {
+  animation: filterFadeIn 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Icon stroke draw-in once when visible */
+@keyframes iconDrawOnce {
+  0% {
+    stroke-dashoffset: 80;
+    opacity: 0.3;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.icon-draw-once path,
+.icon-draw-once circle,
+.icon-draw-once rect,
+.icon-draw-once line,
+.icon-draw-once polyline {
+  stroke-dasharray: 80;
+  stroke-dashoffset: 0;
+}
+
+.icon-draw-active path,
+.icon-draw-active circle,
+.icon-draw-active rect,
+.icon-draw-active line,
+.icon-draw-active polyline {
+  animation: iconDrawOnce 850ms ease-out forwards;
+}
+
+/* Slow drifting mist clouds (desktop) */
+@keyframes mistDriftSlow {
+  0% {
+    transform: translateX(-8%) translateY(0);
+    opacity: 0.12;
+  }
+  50% {
+    transform: translateX(8%) translateY(-10px);
+    opacity: 0.24;
+  }
+  100% {
+    transform: translateX(-8%) translateY(0);
+    opacity: 0.12;
+  }
+}
+
+.animate-mist-drift {
+  animation: mistDriftSlow 22s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Falling leaves (desktop) */
+@keyframes leafFall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(90vh) translateX(48px) rotate(160deg);
+    opacity: 0;
+  }
+}
+
+.animate-leaf-fall {
+  animation: leafFall 16s linear infinite;
+  will-change: transform, opacity;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -84,6 +306,21 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-ken-burns,
+  .animate-word-rise,
+  .animate-mist-drift,
+  .animate-leaf-fall,
+  .animate-filter-fade,
+  .icon-draw-active path,
+  .icon-draw-active circle,
+  .icon-draw-active rect,
+  .icon-draw-active line,
+  .icon-draw-active polyline {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
   }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

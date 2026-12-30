@@ -31,23 +31,21 @@ export default function Preloader() {
 
   return (
     <div
-      className={`fixed inset-0 z-[10000] bg-[#011547] flex flex-col items-center justify-center px-6 transition-opacity duration-300 ${
+      className={`fixed inset-0 z-[10000] bg-[#0F1B2D] flex flex-col items-center justify-center px-6 transition-opacity duration-300 ${
         fading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
       aria-hidden="true"
     >
       <div className="flex flex-col items-center text-center max-w-xs w-full">
-        <div className="w-56 sm:w-64 h-20 overflow-hidden flex items-center justify-center mb-4">
-          <img
-            src={siteConfig.brand.logo}
-            alt={`${siteConfig.brand.name} – ${siteConfig.brand.tagline}`}
-            className="w-full h-full object-cover object-center scale-110 mix-blend-lighten"
-          />
-        </div>
+        <img
+          src={siteConfig.brand.logo}
+          alt={`${siteConfig.brand.name} – ${siteConfig.brand.tagline}`}
+          className="h-[52px] w-auto object-contain mb-5"
+        />
 
         <div className="w-40 h-1 rounded-full bg-white/15 overflow-hidden">
           <div
-            className="h-full bg-[#F4A62A] rounded-full transition-all duration-150 ease-out"
+            className="h-full bg-[#F2994A] rounded-full transition-all duration-150 ease-out"
             style={{ width: `${progress}%` }}
           />
         </div>

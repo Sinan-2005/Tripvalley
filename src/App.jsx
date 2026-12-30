@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Preloader from './components/Preloader';
+import BackgroundSlideshow from './components/BackgroundSlideshow';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -29,19 +30,18 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F4F7F8] text-[#1C2333] flex flex-col font-sans selection:bg-[#F4A62A] selection:text-[#011547] relative overflow-x-hidden w-full max-w-full">
+    <div className="min-h-screen bg-transparent text-[#F5F3EE] flex flex-col font-sans selection:bg-[#F2994A] selection:text-[#0F1B2D] w-full">
       <div id="bar" aria-hidden="true" />
       <Preloader />
+      <BackgroundSlideshow />
       <Navbar />
 
-      <main className="flex-grow relative z-10 w-full max-w-full overflow-x-hidden">
+      <main className="flex-grow relative z-10 w-full max-w-full overflow-x-hidden bg-transparent">
         <Hero onSearch={setSearchFilter} />
         <About />
         <Destinations searchFilter={searchFilter} />
-        {/* Team section hidden until real names and photos are added */}
         <WhyChooseUs />
         <Gallery />
-        {/* Reviews section hidden until real reviews are added */}
         <Policy />
         <Contact />
       </main>

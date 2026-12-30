@@ -1,64 +1,88 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 import ScrollReveal from './ScrollReveal';
+import SectionHeading from './SectionHeading';
 
 export default function About() {
+  const [expanded, setExpanded] = useState(false);
+
   return (
-    <section id="about" className="py-10 sm:py-16 bg-[#F4F7F8] text-[#1C2333] w-full">
+    <section id="about" className="py-7 md:py-14 bg-transparent text-[#F5F3EE] w-full">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
           {/* Image Column */}
           <div className="lg:col-span-5">
-            <ScrollReveal direction="left" delay={60}>
-              <div className="rounded-2xl overflow-hidden shadow-card border border-[#E1E7EA] aspect-[4/4.4] bg-[#011547]">
-                <img
-                  src={siteConfig.about.image}
-                  onError={(e) => {
-                    if (siteConfig.about.fallbackImage && e.currentTarget.src !== siteConfig.about.fallbackImage) {
-                      e.currentTarget.src = siteConfig.about.fallbackImage;
-                    }
-                  }}
-                  alt="Scenic nature journey with Trip Root"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                />
+            <ScrollReveal direction="bottom" delay={0}>
+              <div className="glass-surface glass-card-hover p-2 sm:p-2.5 overflow-hidden">
+                <div className="group rounded-[14px] overflow-hidden aspect-[4/3] lg:aspect-[4/4.3] bg-[#0F1B2D]">
+                  <img
+                    src={siteConfig.about.image}
+                    onError={(e) => {
+                      if (siteConfig.about.fallbackImage && e.currentTarget.src !== siteConfig.about.fallbackImage) {
+                        e.currentTarget.src = siteConfig.about.fallbackImage;
+                      }
+                    }}
+                    alt="Scenic nature journey with Trip Root"
+                    className="w-full h-full object-cover md:group-hover:scale-105 transition-transform duration-700 ease-out"
+                    loading="lazy"
+                  />
+                </div>
               </div>
             </ScrollReveal>
           </div>
 
           {/* Editorial Content Column */}
           <div className="lg:col-span-7">
-            <ScrollReveal direction="right" delay={100}>
-              <h2 className="font-heading md-section-title text-[#011547] mb-4">
-                {siteConfig.about.title}
-              </h2>
+            <ScrollReveal direction="bottom" delay={80}>
+              <div className="glass-surface p-4 md:p-9">
+                <SectionHeading title={siteConfig.about.title} className="mb-3" />
 
-              <p className="text-base sm:text-lg text-[#1C2333] font-medium mb-4 leading-relaxed font-sans">
-                {siteConfig.about.lead}
-              </p>
+                <p className="text-[17px] text-[#F2994A] font-medium mb-4 leading-relaxed">
+                  {siteConfig.about.lead}
+                </p>
 
-              <div className="space-y-4 text-[#1C2333] text-base sm:text-[17px] leading-relaxed mb-8 font-sans">
-                {siteConfig.about.paragraphs.map((p, idx) => (
-                  <p key={idx}>{p}</p>
-                ))}
-              </div>
+                {/* Mobile: first 2 paragraphs then Read more; Desktop: all paragraphs */}
+                <div className="space-y-3.5 text-[#F5F3EE]/90 text-base leading-relaxed mb-5">
+                  {siteConfig.about.paragraphs.map((p, idx) => {
+                    const hideOnMobile = idx >= 2 && !expanded;
+                    return (
+                      <p key={idx} className={hideOnMobile ? 'hidden md:block' : 'block'}>
+                        {p}
+                      </p>
+                    );
+                  })}
+                </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-6 border-t border-[#E1E7EA]">
-                {[
-                  'Tailored Travel Blueprints',
-                  'Direct On-Ground Support',
-                  'Transparent Recommendations',
-                  'Domestic & Global Reach',
-                ].map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-center gap-3 p-4 rounded-xl bg-white border border-[#E1E7EA] shadow-minimal"
+                {siteConfig.about.paragraphs.length > 2 && (
+                  <button
+                    type="button"
+                    onClick={() => setExpanded(!expanded)}
+                    className="md:hidden text-sm font-semibold text-[#F2994A] hover:underline mb-5 inline-block"
                   >
-                    <CheckCircle2 className="w-5 h-5 text-[#1F6B55] shrink-0" />
-                    <span className="text-base font-medium text-[#1C2333]">{item}</span>
-                  </div>
-                ))}
+                    {expanded ? 'Show less' : 'Read more'}
+                  </button>
+                )}
+
+                {/* 2x2 Features Grid */}
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 pt-4 border-t border-white/15">
+                  {[
+                    'Tailored Travel Blueprints',
+                    'Direct On-Ground Support',
+                    'Transparent Recommendations',
+                    'Domestic & Global Reach',
+                  ].map((item) => (
+                    <div
+                      key={item}
+                      className="flex items-start sm:items-center gap-2 sm:gap-3 p-3 sm:p-3.5 rounded-xl bg-white/10 border border-white/15"
+                    >
+                      <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#F2994A] shrink-0 mt-0.5 sm:mt-0" />
+                      <span className="text-sm sm:text-base font-medium text-[#F5F3EE] leading-snug">
+                        {item}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </ScrollReveal>
           </div>

@@ -3,7 +3,7 @@ export const siteConfig = {
     name: "Trip Root",
     shortName: "Trip Root",
     tagline: "Rooted in Nature",
-    logo: "/assets/images/trip-root-logo.jpg",
+    logo: "/logo-white.png",
     phone: "+91 00000 00000",
     phoneRaw: "910000000000",
     email: "hello@triproot.example",
@@ -31,6 +31,46 @@ export const siteConfig = {
     linkedin: "https://linkedin.com",
     whatsapp: "https://wa.me/910000000000?text=Hello%20Trip%20Root!%20I%20would%20like%20to%20plan%20a%20trip.",
   },
+
+  // Centralized background slideshow photo list (easy to replace)
+  backgroundSlides: [
+    {
+      id: "munnar",
+      place: "Munnar, Kerala",
+      image: "https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1920&q=75&fm=webp",
+      fallback: "/assets/images/destinations/munnar.jpg",
+    },
+    {
+      id: "kashmir",
+      place: "Kashmir, India",
+      image: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1920&q=75&fm=webp",
+      fallback: "/assets/images/destinations/kashmir.jpg",
+    },
+    {
+      id: "kerala-backwaters",
+      place: "Kerala Backwaters",
+      image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1920&q=75&fm=webp",
+      fallback: "/assets/images/destinations/kochi.jpg",
+    },
+    {
+      id: "dubai",
+      place: "Dubai, UAE",
+      image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1920&q=75&fm=webp",
+      fallback: "/assets/images/destinations/georgia.jpg",
+    },
+    {
+      id: "bali",
+      place: "Bali, Indonesia",
+      image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1920&q=75&fm=webp",
+      fallback: "/assets/images/destinations/wayanad.jpg",
+    },
+    {
+      id: "maldives",
+      place: "Maldives",
+      image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1920&q=75&fm=webp",
+      fallback: "/assets/images/destinations/lakshadweep.jpg",
+    },
+  ],
 
   hero: {
     badge: "Rooted in Nature",
@@ -623,7 +663,7 @@ export const siteConfig = {
     },
     {
       id: 3,
-      title: "Snowy Pine Valleys",
+      title: "Houseboats of Kashmir",
       location: "Kashmir, India",
       image: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?q=80&w=800&auto=format&fit=crop",
       span: "col-span-1",
@@ -644,7 +684,7 @@ export const siteConfig = {
     },
     {
       id: 6,
-      title: "Emerald Coastline",
+      title: "Golden Temples",
       location: "Thailand",
       image: "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=800&auto=format&fit=crop",
       span: "col-span-1 md:col-span-2",

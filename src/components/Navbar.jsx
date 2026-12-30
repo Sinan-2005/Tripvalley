@@ -126,25 +126,23 @@ export default function Navbar() {
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? 'md-nav-scrolled py-2.5' : 'md-nav-top py-3'
+          isScrolled ? 'glass-nav-scrolled py-2.5' : 'glass-nav-top py-3'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-4">
-            {/* Unaltered Trip Root Logo - Framed & Blended Seamlessly */}
+            {/* Transparent White Logo (40px mobile, 52px desktop) */}
             <a
               href="#home"
               onClick={(e) => handleLinkClick(e, '#home')}
-              className="flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4A62A] rounded-lg shrink-0"
+              className="flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F2994A] rounded-lg shrink-0"
               aria-label="Trip Root – Rooted in Nature"
             >
-              <div className="w-40 sm:w-48 h-11 sm:h-14 overflow-hidden flex items-center justify-center">
-                <img
-                  src={siteConfig.brand.logo}
-                  alt="Trip Root – Rooted in Nature"
-                  className="w-full h-full object-cover object-center scale-110 mix-blend-lighten"
-                />
-              </div>
+              <img
+                src={siteConfig.brand.logo}
+                alt="Trip Root – Rooted in Nature"
+                className="h-[40px] md:h-[52px] w-auto object-contain"
+              />
             </a>
 
             {/* Desktop Navigation */}
@@ -157,12 +155,12 @@ export default function Navbar() {
                     href={link.href}
                     onClick={(e) => handleLinkClick(e, link.href)}
                     className={`text-sm font-medium transition-colors duration-200 relative py-1.5 ${
-                      isActive ? 'text-[#F4A62A] font-semibold' : 'text-white/90 hover:text-white'
+                      isActive ? 'text-[#F2994A] font-semibold' : 'text-[#F5F3EE]/90 hover:text-[#F5F3EE]'
                     }`}
                   >
                     {link.name}
                     {isActive && (
-                      <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#F4A62A] rounded-full" />
+                      <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#F2994A] rounded-full" />
                     )}
                   </a>
                 );
@@ -173,9 +171,9 @@ export default function Navbar() {
             <div className="hidden sm:flex items-center gap-3">
               <a
                 href={`tel:${siteConfig.brand.phoneRaw}`}
-                className="hidden xl:flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-medium text-white border border-white/15 transition-colors"
+                className="hidden xl:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-medium text-[#F5F3EE] border border-white/20 transition-colors"
               >
-                <Phone className="w-3.5 h-3.5 text-[#F4A62A]" />
+                <Phone className="w-4 h-4 text-[#F2994A]" />
                 <span>{siteConfig.brand.phone}</span>
               </a>
 
@@ -183,7 +181,7 @@ export default function Navbar() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg bg-[#F4A62A] hover:bg-[#E0941C] text-[#011547] font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
+                className="btn-shine inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-[#F2994A] hover:bg-[#e38938] text-[#0F1B2D] font-semibold text-sm whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Plan Your Trip</span>
@@ -194,7 +192,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-white border border-white/15 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4A62A]"
+              className="lg:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-[#F5F3EE] border border-white/20 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F2994A]"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
             >
@@ -208,10 +206,10 @@ export default function Navbar() {
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-40 lg:hidden">
           <div
-            className="fixed inset-0 bg-[#011547]/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#0F1B2D]/75 backdrop-blur-sm"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <div className="fixed top-0 right-0 bottom-0 w-full max-w-xs bg-[#011547] border-l border-white/10 shadow-xl p-6 pt-24 flex flex-col justify-between overflow-y-auto">
+          <div className="fixed top-0 right-0 bottom-0 w-full max-w-xs bg-[#0F1B2D]/90 backdrop-blur-xl border-l border-white/20 shadow-xl p-6 pt-24 flex flex-col justify-between overflow-y-auto">
             <nav className="flex flex-col gap-1.5" aria-label="Mobile Navigation">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id;
@@ -220,10 +218,10 @@ export default function Navbar() {
                     key={link.name}
                     href={link.href}
                     onClick={(e) => handleLinkClick(e, link.href)}
-                    className={`flex items-center justify-between px-4 py-3 rounded-lg text-base font-medium transition-colors ${
+                    className={`flex items-center justify-between px-4 py-3 rounded-xl text-base font-medium transition-colors ${
                       isActive
-                        ? 'bg-white/10 text-[#F4A62A] font-semibold'
-                        : 'text-white/90 hover:bg-white/5 hover:text-white'
+                        ? 'bg-white/15 text-[#F2994A] font-semibold'
+                        : 'text-[#F5F3EE]/90 hover:bg-white/10 hover:text-[#F5F3EE]'
                     }`}
                   >
                     <span>{link.name}</span>
@@ -233,12 +231,12 @@ export default function Navbar() {
               })}
             </nav>
 
-            <div className="pt-6 border-t border-white/10 space-y-3 mt-6">
+            <div className="pt-6 border-t border-white/15 space-y-3 mt-6">
               <a
                 href={`tel:${siteConfig.brand.phoneRaw}`}
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-white/10 text-white text-sm font-medium border border-white/15"
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/10 text-[#F5F3EE] text-sm font-medium border border-white/20"
               >
-                <Phone className="w-4 h-4 text-[#F4A62A]" />
+                <Phone className="w-4 h-4 text-[#F2994A]" />
                 <span>{siteConfig.brand.phone}</span>
               </a>
 
@@ -246,7 +244,7 @@ export default function Navbar() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#F4A62A] text-[#011547] text-sm font-semibold"
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#F2994A] text-[#0F1B2D] text-sm font-semibold"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Plan Your Trip</span>

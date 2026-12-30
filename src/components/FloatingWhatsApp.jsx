@@ -3,20 +3,28 @@ import { MessageCircle } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 
 export default function FloatingWhatsApp() {
-  const [hideNearFooter, setHideNearFooter] = useState(false);
+  const [hideButton, setHideButton] = useState(false);
 
   useEffect(() => {
     const footer = document.querySelector('footer');
-    if (!footer) return;
+    const whyUs = document.getElementById('why-us');
+    const targets = [footer, whyUs].filter(Boolean);
+    if (targets.length === 0) return;
+
+    const visibleMap = new Map();
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        setHideNearFooter(entry.isIntersecting);
+      (entries) => {
+        entries.forEach((entry) => {
+          visibleMap.set(entry.target, entry.isIntersecting);
+        });
+        const anyVisible = Array.from(visibleMap.values()).some(Boolean);
+        setHideButton(anyVisible);
       },
       { threshold: 0.01, rootMargin: '0px 0px 40px 0px' }
     );
 
-    observer.observe(footer);
+    targets.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
@@ -24,19 +32,19 @@ export default function FloatingWhatsApp() {
     siteConfig.whatsapp.defaultMessage
   )}`;
 
-  if (hideNearFooter) return null;
+  if (hideButton) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40">
+    <div className="fixed bottom-6 right-6 z-40 max-w-[calc(100%-48px)]">
       <a
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-[#1F6B55] hover:bg-[#195946] text-white font-semibold text-sm sm:text-base shadow-card transition-colors"
-        aria-label="WhatsApp Enquiry"
+        className="btn-shine w-[52px] h-[52px] rounded-full md:w-auto md:h-auto md:px-4 md:py-3 md:rounded-xl bg-[#F2994A] hover:bg-[#e38938] text-[#0F1B2D] font-semibold text-base shadow-lg flex items-center justify-center gap-2"
+        aria-label="Chat on WhatsApp"
       >
-        <MessageCircle className="w-5 h-5" />
-        <span>WhatsApp</span>
+        <MessageCircle className="w-6 h-6 md:w-5 md:h-5 shrink-0" />
+        <span className="hidden md:inline">WhatsApp</span>
       </a>
     </div>
   );
