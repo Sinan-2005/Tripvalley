@@ -162,7 +162,7 @@ export default function WhyChooseUs() {
                   05
                 </span>
 
-                <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5 pr-0 lg:pr-10">
+                <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5 pr-12 lg:pr-10">
                   <div className="max-w-2xl">
                     <span className="inline-block text-sm font-medium text-[#8FD3B6] mb-2">
                       While you travel

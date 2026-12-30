@@ -54,14 +54,22 @@ export default function Gallery() {
         />
 
         {/* 2 columns on mobile (aspect 4/5), bento grid on md+ */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 md:auto-rows-[220px]">
-          {images.map((item, index) => (
-            <ScrollReveal
-              key={item.id}
-              direction="bottom"
-              delay={(index % 4) * 80}
-              className={`h-full ${item.span ? `md:${item.span.replace('col-span-1 ', '')}` : ''}`}
-            >
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:auto-rows-[220px]">
+          {images.map((item, index) => {
+            const desktopSpan =
+              item.id === 1
+                ? 'md:col-span-2 md:row-span-2'
+                : item.id === 6
+                ? 'md:col-span-2'
+                : '';
+
+            return (
+              <ScrollReveal
+                key={item.id}
+                direction="bottom"
+                delay={(index % 4) * 80}
+                className={`h-full min-w-0 ${desktopSpan}`}
+              >
               <button
                 type="button"
                 onClick={() => openLightbox(index)}
@@ -89,7 +97,8 @@ export default function Gallery() {
                 </div>
               </button>
             </ScrollReveal>
-          ))}
+            );
+          })}
         </div>
       </div>
 

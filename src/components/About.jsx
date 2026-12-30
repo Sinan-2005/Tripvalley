@@ -12,7 +12,7 @@ export default function About() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
           {/* Image Column */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 min-w-0">
             <ScrollReveal direction="bottom" delay={0}>
               <div className="glass-surface glass-card-hover p-2 sm:p-2.5 overflow-hidden">
                 <div className="group rounded-[14px] overflow-hidden aspect-[4/3] lg:aspect-[4/4.3] bg-[#0F1B2D]">
@@ -33,9 +33,9 @@ export default function About() {
           </div>
 
           {/* Editorial Content Column */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 min-w-0">
             <ScrollReveal direction="bottom" delay={80}>
-              <div className="glass-surface p-4 md:p-9">
+              <div className="glass-surface p-4 md:p-9 overflow-hidden">
                 <SectionHeading title={siteConfig.about.title} className="mb-3" />
 
                 <p className="text-[17px] text-[#F2994A] font-medium mb-4 leading-relaxed">
@@ -74,10 +74,10 @@ export default function About() {
                   ].map((item) => (
                     <div
                       key={item}
-                      className="flex items-start sm:items-center gap-2 sm:gap-3 p-3 sm:p-3.5 rounded-xl bg-white/10 border border-white/15"
+                      className="flex items-start sm:items-center gap-2 sm:gap-3 p-2.5 sm:p-3.5 rounded-xl bg-white/10 border border-white/15 min-w-0 overflow-hidden"
                     >
                       <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#F2994A] shrink-0 mt-0.5 sm:mt-0" />
-                      <span className="text-sm sm:text-base font-medium text-[#F5F3EE] leading-snug">
+                      <span className="text-[13px] sm:text-base font-medium text-[#F5F3EE] leading-snug break-words min-w-0 flex-1">
                         {item}
                       </span>
                     </div>

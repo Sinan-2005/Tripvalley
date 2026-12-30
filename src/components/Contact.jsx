@@ -46,7 +46,7 @@ export default function Contact() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
           {/* Compact Combined Contact & Helplines Glass Card */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 min-w-0">
             <ScrollReveal direction="bottom" delay={0} className="h-full">
               <div className="glass-surface p-4 md:p-7 h-full flex flex-col justify-between space-y-6">
                 <div className="space-y-3.5">
@@ -119,7 +119,7 @@ export default function Contact() {
           </div>
 
           {/* Right Column: Interactive WhatsApp Topic Selector Glass Card */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 min-w-0">
             <ScrollReveal direction="bottom" delay={80} className="h-full">
               <div className="glass-surface p-4 md:p-8 h-full flex flex-col justify-between">
                 <div>

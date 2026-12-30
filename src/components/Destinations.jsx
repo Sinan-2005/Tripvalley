@@ -23,12 +23,12 @@ function DestinationCard({ destination, onSelect }) {
       <div className="absolute inset-0 bg-gradient-to-t from-[#0F1B2D]/95 via-[#0F1B2D]/30 to-transparent" />
 
       {/* Name and Place Only */}
-      <div className="relative z-10 h-full flex flex-col justify-end p-3.5 sm:p-5 text-[#F5F3EE]">
-        <div className="flex items-center gap-1 text-sm sm:text-base text-[#F2994A] font-semibold mb-0.5">
-          <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-          <span className="leading-tight">{destination.region}</span>
+      <div className="relative z-10 h-full flex flex-col justify-end p-3 sm:p-5 text-[#F5F3EE]">
+        <div className="flex items-start gap-1 text-[13px] sm:text-base text-[#F2994A] font-semibold mb-0.5 min-w-0">
+          <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 mt-0.5" />
+          <span className="leading-tight break-words min-w-0">{destination.region}</span>
         </div>
-        <h3 className="font-heading text-lg sm:text-xl md:text-2xl text-[#F5F3EE] leading-snug break-words">
+        <h3 className="font-heading text-[15px] sm:text-xl md:text-2xl text-[#F5F3EE] leading-snug">
           {destination.name}
         </h3>
       </div>
@@ -127,14 +127,14 @@ export default function Destinations({ searchFilter }) {
             className="mb-5"
           />
 
-          {/* Horizontally Scrollable Single Row on Mobile, Wrapping on Desktop */}
-          <div className="flex flex-nowrap overflow-x-auto no-scrollbar md:flex-wrap items-center gap-2 pb-1">
+          {/* Clean Wrapping Filter Pills on Mobile and Desktop */}
+          <div className="flex flex-wrap items-center gap-2">
             {filterTabs.map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => handleTabClick(tab)}
-                className={`btn-shine px-4 py-2 rounded-xl text-sm sm:text-base font-medium transition-colors whitespace-nowrap shrink-0 ${
+                className={`btn-shine px-3.5 py-2 sm:px-4 rounded-xl text-sm sm:text-base font-medium transition-colors whitespace-nowrap ${
                   activeFilter === tab
                     ? 'bg-[#F2994A] text-[#0F1B2D] font-semibold'
                     : 'bg-white/10 backdrop-blur-md text-[#F5F3EE] border border-white/20 hover:bg-white/20'
@@ -208,7 +208,7 @@ export default function Destinations({ searchFilter }) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="glass-surface max-w-lg w-full overflow-hidden"
+            className="glass-surface max-w-lg w-full max-h-[90vh] overflow-y-auto"
           >
             <div className="relative h-64 sm:h-72 bg-[#0F1B2D]">
               <img

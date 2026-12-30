@@ -36,7 +36,7 @@ export default function App() {
       <BackgroundSlideshow />
       <Navbar />
 
-      <main className="flex-grow relative z-10 w-full max-w-full overflow-x-hidden bg-transparent">
+      <main className="flex-grow relative z-10 w-full max-w-full overflow-x-clip bg-transparent">
         <Hero onSearch={setSearchFilter} />
         <About />
         <Destinations searchFilter={searchFilter} />

@@ -19,7 +19,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto glass-surface p-4 md:p-10 text-[#F5F3EE]">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-8 border-b border-white/15">
           {/* Brand Column with Transparent White Logo */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-4 min-w-0">
             <a
               href="#home"
               onClick={(e) => scrollToSection(e, '#home')}
@@ -78,7 +78,7 @@ export default function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-3 min-w-0">
             <h4 className="font-heading text-lg text-[#F5F3EE] mb-3.5">Quick Links</h4>
             <ul className="space-y-2 text-sm sm:text-base text-[#F5F3EE]/85">
               {[
@@ -104,7 +104,7 @@ export default function Footer() {
           </div>
 
           {/* Contact Info */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 min-w-0">
             <h4 className="font-heading text-lg text-[#F5F3EE] mb-3.5">Get in Touch</h4>
             <ul className="space-y-3 text-sm sm:text-base text-[#F5F3EE]/85">
               <li className="flex items-start gap-2.5">
